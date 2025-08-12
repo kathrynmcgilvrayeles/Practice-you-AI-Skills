@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt Types (Tabs)</title>
+  <style>
+    :root {
+      --pink: #e72582;
+      --grey: #abb5bf;
+      --dark-blue: #1f2a52;
+      --teal: #00bec7;
+      --light-cyan: #d2f0f0;
+      --darker-blue: #2e4d6b;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--light-cyan);
+      margin: 0;
+      padding: 20px;
+      color: var(--dark-blue);
+    }
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background-color: var(--grey);
+      border-radius: 12px;
+      width: 160px;
+      height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.3s, border 0.3s;
+    }
+    .tab.active {
+      background-color: var(--teal);
+      border-color: var(--pink);
+    }
+    .tab img {
+      width: 160px;
+      height: 126px;
+      border-radius: 12px;
+    }
+    .content {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .content img {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      display: none;
+    }
+    .content img.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <div class="tab active" data-tab="summary">
+      <img src="Summarise%20meeting%20notes.png" alt="Summarise meeting notes">
+    </div>
+    <div class="tab" data-tab="research">
+      <img src="Research%20takeaways.png" alt="Research takeaways">
+    </div>
+    <div class="tab" data-tab="market">
+      <img src="Understand%20market%20trends.png" alt="Understand market trends">
+    </div>
+    <div class="tab" data-tab="brainstorm">
+      <img src="Braintstorm%20a%20new%20strategy.png" alt="Brainstorm a new strategy">
+    </div>
+    <div class="tab" data-tab="feedback">
+      <img src="Feedback%20and%20reflection.png" alt="Feedback and reflection">
+    </div>
+  </div>
+
+  <div class="content">
+    <div id="summary" class="panel active">
+      <h3>Summarise meeting notes</h3>
+      <ol>
+        <li>Start a new AI chat.</li>
+        <li>Download <a href="https://drive.google.com/file/d/1Hp5H7YZlw2juRoopp8TFsWn008iYSAxJ/view?usp=sharing" target="_blank">Guide to Writing Detailed Reports.pdf</a>.</li>
+        <li>Upload this document into your new AI chat.</li>
+        <li>In the prompt space, ask the AI to provide you with a short summary.</li>
+      </ol>
+    </div>
+
+    <div id="research" class="panel">
+      <h3>Research takeaways</h3>
+      <p>Discover key takeaways from this research report. If you have numerous articles or a website blog on this topic, you could upload them or paste the blog URL all at the same time and ask the AI to provide you with the key takeaways from all the items you have uploaded.</p>
+      <ol>
+        <li>Download the following document – <a href="https://drive.google.com/file/d/1gS-CW2rZK1VGTIeVOKPPc7uCahy37Ylh/view?usp=sharing" target="_blank">Future Skills Organisation – Building an AI enabled workforce.pdf</a>.</li>
+        <li>Upload this document into your AI prompt.</li>
+        <li>Ask the AI to provide you with the key takeaways. (Consider asking how you would like it to display them.) E.g. In short paragraphs with dot points or in a table.</li>
+      </ol>
+    </div>
+
+    <div id="market" class="panel">
+      <h3>Understand market trends</h3>
+      <p>Use the AI to help you understand market trends in your industry. It’s time to ‘have a chat’ with AI. This activity is meant to be conversational. Spend time going back and forth with the AI. You might ask AI to provide you with a summary or display a table at the end, or even write a LinkedIn or Blog post.</p>
+      <ol>
+        <li><strong>Initiate a new AI chat.</strong></li>
+        <li><strong>Select an industry:</strong> Choose an industry of interest (e.g., "Australian renewable energy sector," "global e-commerce market").</li>
+        <li><strong>Prompt the AI:</strong> Ask the AI to identify key market trends. For instance, you might ask:
+          <ul>
+            <li>"What are the current market trends in the [Chosen Industry]?"</li>
+            <li>"Outline emerging trends in the [Chosen Industry] in Australia."</li>
+            <li>"Identify significant shifts in consumer behaviour within the [Chosen Industry]."</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div id="brainstorm" class="panel">
+      <h3>Brainstorm a new strategy</h3>
+      <p>Leverage AI to brainstorm innovative strategies, specifically focusing on identifying areas within your workflow where artificial intelligence could provide assistance.</p>
+      <ol>
+        <li><strong>Initiate a new AI chat.</strong></li>
+        <li><strong>Define your workflow:</strong> Briefly describe a specific workflow or task you regularly undertake (e.g., "managing email correspondence," "conducting literature reviews," "planning project timelines," "analysing customer feedback").</li>
+        <li><strong>Prompt the AI:</strong> Ask the AI to identify how it could assist with this workflow. For instance, you might ask:
+          <ul>
+            <li>"How can AI help me streamline my [Specific Workflow]?"</li>
+            <li>"Suggest ways AI could automate or improve the efficiency of [Specific Workflow] tasks."</li>
+            <li>"What AI tools or approaches could I use to enhance my [Specific Workflow]?"</li>
+            <li>"Identify potential applications of AI to optimise [Specific Workflow] processes."</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div id="feedback" class="panel">
+      <h3>Feedback and reflection</h3>
+      <p>Utilise AI to gain constructive feedback and facilitate self-reflection on a recent task or project you have undertaken, aiding in continuous improvement.</p>
+      <ol>
+        <li><strong>Initiate a new AI chat.</strong></li>
+        <li><strong>Reflect on a recent task or project:</strong> Consider your role in the piece of work (e.g., "manager," "stakeholder," "implementor").</li>
+        <li><strong>Prompt the AI for feedback:</strong> Copy and paste one of the following prompts into the AI chat to receive constructive feedback or prompts for self-reflection:
+          <ul>
+            <li>"I recently completed [briefly describe your task/project]. Can you help me identify areas for improvement in my approach or the outcome?"</li>
+            <li>"Reflecting on [briefly describe your task/project], what are some potential strengths and weaknesses you observe if I were to describe it to you?"</li>
+            <li>"How could AI help me critically evaluate my performance on [briefly describe your task/project] to enhance future work?"</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
